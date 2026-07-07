@@ -26,14 +26,21 @@ The required skill instruction file is:
 skills/terminator/SKILL.md
 ```
 
-`SKILL.md` starts with YAML frontmatter containing:
+`SKILL.md` starts with YAML frontmatter following the
+[Agent Skills specification](https://agentskills.io/specification):
 
 ```yaml
 name: terminator
-description: Use this skill when the user wants to turn a goal into a structured multi-tool workflow.
+description: Turns a user-defined goal into a structured multi-tool workflow. [...] Use when a task spans multiple tools or steps and needs orchestration, planning, and verification.
+license: MIT
+metadata:
+  version: "0.1.3"
 ```
 
-The `name` field is lowercase and matches the parent folder name.
+The required `name` field is lowercase, uses only letters, numbers, and single hyphens, and
+matches the parent folder name. The required `description` field states what the skill does and
+when to use it, within 1024 characters. `license` and `metadata` are optional fields permitted
+by the specification.
 
 ## Primary use pattern
 

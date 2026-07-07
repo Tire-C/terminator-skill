@@ -1,147 +1,105 @@
-# Terminator
+<h1 align="center">Terminator</h1>
 
-**Terminator** is an environment-adaptive orchestration skill for AI agents.
+<p align="center">
+  <strong>Give it a goal. It builds and runs the multi-tool workflow.</strong>
+</p>
 
-Give Terminator a goal and it turns that goal into a structured multi-tool workflow. It discovers the tools available in the current environment, maps them, plans the sequence, coordinates execution, resolves blockers, and verifies the result.
+<p align="center">
+  <a href="https://github.com/Tire-C/terminator-skill/releases"><img src="https://img.shields.io/github/v/release/Tire-C/terminator-skill?color=blue" alt="Latest release"></a>
+  <a href="https://github.com/Tire-C/terminator-skill/actions/workflows/validate.yml"><img src="https://img.shields.io/github/actions/workflow/status/Tire-C/terminator-skill/validate.yml?label=validate" alt="Validation status"></a>
+  <img src="https://img.shields.io/badge/Agent%20Skills-open%20standard-blueviolet" alt="Agent Skills open standard">
+  <img src="https://img.shields.io/badge/dependencies-none-green" alt="No dependencies">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue" alt="MIT License"></a>
+</p>
 
-Terminator is designed for complex, multi-step work where one isolated tool is not enough.
-
-## What Terminator does
-
-Terminator helps AI agents operate as workflow orchestrators across compatible agent environments.
-
-It can coordinate available capabilities such as:
-
-- local AI agent skills
-- MCP servers
-- CLI tools
-- plugins
-- local scripts
-- project commands
-- build and test tools
-- research tools
-- document generation tools
-- automation tools
-- validation tools
-- diagnostics and security tools
-- internal agent tools
-
-Every environment is different. Terminator adapts to what is actually available and authorized in the user's system.
-
-## Skill format
-
-The installable skill package is located at:
-
-```text
-skills/terminator/
-```
-
-The main instruction file is:
-
-```text
-skills/terminator/SKILL.md
-```
-
-`SKILL.md` includes YAML frontmatter with `name` and `description` metadata so compatible agent environments can discover and index the skill.
-
-## Core workflow
-
-Terminator follows a stable operating protocol:
+**Terminator** is an environment-adaptive orchestration skill for AI agents. You state the
+objective; Terminator scans the context, discovers the tools that actually exist in your
+environment, plans the workflow, coordinates execution, resolves blockers, verifies the result,
+and reports back in a fixed, scannable format.
 
 ```text
 Goal → Context Scan → Tool Discovery → Tool Registry → Plan → Orchestration → Execution → Verification → Report
 ```
 
-## Invocation
+## Why Terminator exists
 
-Use Terminator by giving it a clear objective:
+Modern agent environments are crowded: skills, MCP servers, CLI tools, plugins, project
+scripts, build and test commands. For a multi-step goal, the hard part is no longer any single
+tool — it is choosing the right tools, sequencing them, handling what breaks, and proving the
+result. Terminator packages that orchestration discipline as a portable Agent Skill: one stable
+protocol that adapts to whatever each environment actually provides.
+
+- **Environment-adaptive** — it discovers what is available and authorized, never assuming a
+  fixed toolset.
+- **Plan-first** — the workflow is designed before execution, with fallbacks per phase.
+- **Verified** — every objective ends with concrete checks and an honest list of limits.
+
+## Quickstart
+
+**1. Install.** Copy the skill package into the skills folder used by your agent environment:
+
+```bash
+git clone https://github.com/Tire-C/terminator-skill.git
+cp -R terminator-skill/skills/terminator <your-skills-folder>/terminator
+```
+
+Or use the included installers with your destination of choice:
+
+```bash
+bash install.sh ~/.ai/skills          # macOS / Linux
+```
+
+```powershell
+.\install.ps1 -Destination "$HOME\.ai\skills"   # Windows PowerShell
+```
+
+Skill-aware environments that install from a repository URL can also be pointed directly at
+`https://github.com/Tire-C/terminator-skill`. Reload the agent session after installation.
+
+**2. Invoke** with a clear objective:
 
 ```text
 Use Terminator to audit this project, fix the main blockers, and verify the result.
 ```
 
-```text
-Use Terminator to create a professional presentation from these sources.
-```
-
-```text
-Use Terminator to build a research workflow for this topic and generate a structured paper draft.
-```
-
-When invoked only as:
+**3. Verify the installation.** Ask your agent to list its available skills — `terminator`
+should appear. Then run a readiness check by invoking it without an objective:
 
 ```text
 Terminator
 ```
 
-it inspects the current context and returns a readiness message asking for the objective.
+It scans the current context and answers with a short readiness message asking for the goal.
 
-## Installation
+## What it orchestrates
 
-Compatible AI agent environments can install the skill from this repository URL:
+Terminator coordinates whatever operational capabilities the current environment exposes,
+including:
 
-```text
-https://github.com/Tire-C/terminator-skill
-```
+| Category | Examples |
+|---|---|
+| Agent capabilities | local skills, internal agent tools, plugins |
+| Integrations | MCP servers, research and document tools |
+| System | CLI tools, local scripts, shell commands |
+| Project | build tools, test runners, project scripts, validation tools |
+| Quality | diagnostics, security checks, structural validation |
 
-Example install request:
+Every environment is different. Terminator builds its Tool Registry from what actually exists
+and is authorized — it never fakes a capability.
 
-```text
-Install the Terminator skill from this repository: https://github.com/Tire-C/terminator-skill
-```
+## Safety rules
 
-Manual installation is also possible by copying the skill directory into the local skills folder used by your agent environment:
+- Destructive, irreversible, privileged, credential-related, or mass-modification actions
+  require explicit user confirmation before execution.
+- Changes are minimal and reversible where possible; valuable files are backed up before risky
+  edits.
+- Secrets and credentials are never exposed in output.
+- Blockers that need private authorization (logins, tokens, permissions) are handed back to the
+  user instead of being worked around.
 
-```text
-skills/terminator/
-```
+## Output format
 
-You can also use the included installer scripts when a direct local destination is known:
-
-### macOS/Linux
-
-```bash
-bash install.sh ~/.ai/skills
-```
-
-### Windows PowerShell
-
-```powershell
-.\install.ps1 -Destination "$HOME\.ai\skills"
-```
-
-Use the destination that matches your agent's local skill system.
-
-## Repository structure
-
-```text
-terminator-skill/
-├─ README.md
-├─ LICENSE
-├─ CHANGELOG.md
-├─ CONTRIBUTING.md
-├─ SECURITY.md
-├─ install.sh
-├─ install.ps1
-├─ docs/
-│  ├─ SPECIFICATION.md
-│  ├─ USAGE.md
-│  └─ TOOL_DISCOVERY.md
-├─ examples/
-│  ├─ project-recovery.md
-│  ├─ research-workflow.md
-│  ├─ document-generation.md
-│  └─ terminal-readiness.md
-└─ skills/
-   └─ terminator/
-      ├─ SKILL.md
-      ├─ README.md
-      └─ skill.json
-```
-
-## Final output format
-
-Terminator returns concise operational reports:
+Every run ends with a concise operational report:
 
 ```text
 STATUS:
@@ -154,6 +112,60 @@ LIMITS:
 NEXT STEP:
 ```
 
+## Examples
+
+| Example | Objective |
+|---|---|
+| [Project recovery](examples/project-recovery.md) | Inspect a repository, fix the main blocker, verify it runs |
+| [Research workflow](examples/research-workflow.md) | Research a topic and produce a structured paper draft |
+| [Document generation](examples/document-generation.md) | Build a professional presentation from local sources |
+| [Readiness check](examples/readiness-check.md) | Invoke with no objective and get a context-aware readiness reply |
+
+More patterns in the [usage guide](docs/USAGE.md).
+
+## Repository structure
+
+```text
+terminator-skill/
+├─ skills/terminator/     # installable skill package (SKILL.md, skill.json, README.md)
+├─ docs/                  # specification, usage guide, tool discovery guide, release notes
+├─ examples/              # worked orchestration examples
+├─ scripts/               # repository validation (validate_repo.py)
+├─ install.sh             # macOS/Linux installer
+├─ install.ps1            # Windows installer
+└─ .github/workflows/     # continuous validation
+```
+
+The installable package is `skills/terminator/`; its main instruction file is
+`skills/terminator/SKILL.md`, which starts with the YAML frontmatter (`name`, `description`)
+defined by the [Agent Skills open standard](https://agentskills.io/specification).
+
+## Validation
+
+The repository validates itself locally and in CI:
+
+```bash
+python scripts/validate_repo.py
+```
+
+Checks: required files, SKILL.md frontmatter rules, JSON validity, version consistency across
+`SKILL.md`, `skill.json`, and the changelog, and an English-only scan of public documentation.
+
+## Documentation
+
+- [Specification](docs/SPECIFICATION.md)
+- [Usage guide](docs/USAGE.md)
+- [Tool discovery](docs/TOOL_DISCOVERY.md)
+- [Changelog](CHANGELOG.md)
+- [Release notes](docs/)
+
+## Contributing and issues
+
+Contributions are welcome — see [CONTRIBUTING.md](CONTRIBUTING.md) and run
+`python scripts/validate_repo.py` before opening a pull request. Report bugs and request
+features through [GitHub issues](https://github.com/Tire-C/terminator-skill/issues); report
+vulnerabilities according to [SECURITY.md](SECURITY.md).
+
 ## License
 
-MIT License.
+[MIT](LICENSE)

@@ -25,10 +25,6 @@ Use Terminator to ...
 ```
 
 ```text
-Usa Terminator per ...
-```
-
-```text
 Terminator
 ```
 

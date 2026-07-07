@@ -13,6 +13,17 @@ Useful contribution areas:
 
 ## Style
 
-Use clear, professional language.
+Use clear, professional language. All repository content is written in English.
 
 Keep Terminator universal and environment-adaptive. Avoid references to private tools, personal workflows, or environment-specific assumptions.
+
+## Before opening a pull request
+
+Run the repository validation from the repository root:
+
+```bash
+python scripts/validate_repo.py
+```
+
+It checks required files, SKILL.md frontmatter, JSON validity, version consistency, and the
+English-only rule. The same validation runs in continuous integration.

@@ -1,30 +1,38 @@
-# Terminator Skill
+# Terminator Skill Package
 
-Terminator is an environment-adaptive orchestration skill for AI agents.
+This directory is the installable Agent Skill package. Copy it as-is into the skills folder
+used by your agent environment.
 
-It turns user goals into multi-tool workflows by discovering and coordinating the tools available in the current environment.
+## Contents
+
+| File | Role |
+|---|---|
+| `SKILL.md` | Main instruction file with YAML frontmatter (`name`, `description`) |
+| `skill.json` | Optional manifest with version and package metadata |
+| `README.md` | This file |
 
 ## Invoke
 
 ```text
-Use Terminator to ...
-```
-
-```text
-Usa Terminator per ...
+Use Terminator to <objective>
 ```
 
 ```text
 Terminator
 ```
 
-## Main file
+Invoked without an objective, Terminator scans the current context and returns a short
+readiness message asking for the goal.
 
-```text
-SKILL.md
-```
+## Verify installation
+
+After installing, ask your agent to list or describe its available skills. A `terminator`
+skill should appear, described as an environment-adaptive orchestration skill. Then run a
+readiness check by invoking `Terminator` with no objective.
 
 ## Output
+
+Terminator reports results in this structure:
 
 ```text
 STATUS:

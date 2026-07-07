@@ -1,8 +1,8 @@
 {
   "name": "terminator",
   "slug": "terminator",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "entrypoint": "SKILL.md",
-  "description": "Environment-adaptive workflow skill.",
+  "description": "Environment-adaptive orchestration skill that turns a user-defined goal into a structured, verified multi-tool workflow.",
   "license": "MIT"
 }
