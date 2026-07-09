@@ -14,8 +14,8 @@
 
 **Terminator** is an environment-adaptive orchestration skill for AI agents. You state the
 objective; Terminator scans the context, discovers the tools that actually exist in your
-environment, plans the workflow, coordinates execution, resolves blockers, verifies the result,
-and reports back in a fixed, scannable format.
+environment, plans the workflow, coordinates execution, resolves blockers, verifies the result
+with concrete checks, and reports back in a fixed, scannable format.
 
 ```text
 Goal → Context Scan → Tool Discovery → Tool Registry → Plan → Orchestration → Execution → Verification → Report
@@ -29,10 +29,33 @@ tool — it is choosing the right tools, sequencing them, handling what breaks, 
 result. Terminator packages that orchestration discipline as a portable Agent Skill: one stable
 protocol that adapts to whatever each environment actually provides.
 
-- **Environment-adaptive** — it discovers what is available and authorized, never assuming a
-  fixed toolset.
-- **Plan-first** — the workflow is designed before execution, with fallbacks per phase.
-- **Verified** — every objective ends with concrete checks and an honest list of limits.
+| A multi-step goal without orchestration | With Terminator |
+|---|---|
+| Tools picked ad hoc, mid-task | A Tool Registry built from what actually exists |
+| Multi-step behavior improvised | A plan before execution, with fallbacks per phase |
+| Full ceremony even for tiny tasks | A protocol that scales with the objective |
+| "Done" is claimed, not proven | Verification bound to concrete evidence |
+| Free-form output every run | One fixed report format, comparable across runs |
+
+## How it works
+
+Terminator follows a nine-step operating protocol:
+
+| # | Step | What happens |
+|---|---|---|
+| 1 | Objective understanding | Extract deliverables, constraints, sources, and completion criteria |
+| 2 | Context scan | Read the working context: project type, repository state, key files |
+| 3 | Tool discovery | Find the skills, MCP servers, CLI tools, scripts, and commands that exist |
+| 4 | Tool Registry | Map useful tools: state, best use, risks, fallbacks |
+| 5 | Plan | Design the workflow; large or ambiguous goals get the plan before execution |
+| 6 | Execution | Coordinate the selected tools with minimal, reversible actions |
+| 7 | Blocker handling | Resolve safely, reroute through fallbacks, or hand back to the user |
+| 8 | Verification | Prove the result with tests, builds, output, or structural checks |
+| 9 | Report | Return the fixed-format operational summary |
+
+The protocol is proportional: a small, low-risk objective compresses scanning, discovery, and
+planning into one quick pass — but verification and the final report are never skipped. Useful
+discoveries outside the stated objective become recommendations, not actions.
 
 ## Quickstart
 
@@ -71,6 +94,24 @@ Terminator
 
 It scans the current context and answers with a short readiness message asking for the goal.
 
+## What a run looks like
+
+Every run ends with the same report structure. A representative result:
+
+```text
+STATUS: Complete
+OBJECTIVE: Audit the repository, fix the main blockers, verify the result.
+CONTEXT: Node.js monorepo, three packages, CI failing on lint and one test.
+TOOLS ORCHESTRATED: package scripts (lint, test), git, project validator.
+ACTIONS: Fixed two lint errors, repaired a broken import, re-ran the failing suite.
+VERIFICATION: Test suite green (42 passed), lint clean, build succeeds.
+LIMITS: One flaky upstream integration test remains skipped; out of scope here.
+NEXT STEP: Re-enable the skipped test once the upstream fix lands.
+```
+
+`STATUS` is always one of `Complete`, `Partial`, `Blocked`, or `Ready` (readiness check only),
+so results stay comparable across runs, projects, and agent environments.
+
 ## What it orchestrates
 
 Terminator coordinates whatever operational capabilities the current environment exposes,
@@ -87,6 +128,19 @@ including:
 Every environment is different. Terminator builds its Tool Registry from what actually exists
 and is authorized — it never fakes a capability.
 
+## Design principles
+
+- **Proportional.** The ceremony scales with the objective; small goals get a fast path,
+  large goals get the full protocol and see the plan first.
+- **Evidence-bound.** Success is never reported without at least one concrete check; anything
+  unverifiable is stated openly under LIMITS.
+- **Scope-disciplined.** Discoveries outside the objective become recommendations in the
+  report, never silent side work.
+- **Read-only until it matters.** Discovery and diagnosis do not mutate anything; changes
+  happen only during planned execution.
+- **Vendor-neutral.** No hardcoded invocation symbols, no single-agent assumptions — only the
+  open Agent Skills format.
+
 ## Safety rules
 
 - Destructive, irreversible, privileged, credential-related, or mass-modification actions
@@ -97,20 +151,23 @@ and is authorized — it never fakes a capability.
 - Blockers that need private authorization (logins, tokens, permissions) are handed back to the
   user instead of being worked around.
 
-## Output format
+## FAQ
 
-Every run ends with a concise operational report:
+**Which agents can run it?**
+Any environment that supports the open [Agent Skills](https://agentskills.io/specification)
+`SKILL.md` format. Terminator makes no vendor assumptions.
 
-```text
-STATUS:
-OBJECTIVE:
-CONTEXT:
-TOOLS ORCHESTRATED:
-ACTIONS:
-VERIFICATION:
-LIMITS:
-NEXT STEP:
-```
+**Does it act on its own?**
+No. The user sets the objective, sensitive actions require confirmation, and out-of-scope work
+is proposed, never performed silently.
+
+**What happens when a tool is missing?**
+The Tool Registry records it as unavailable, the plan routes through a fallback, and blockers
+that need private authorization are handed back to the user.
+
+**Is there code to run?**
+The skill itself is instruction-driven — no dependencies, nothing to build. The only code in
+this repository is the validation script that keeps the repository honest.
 
 ## Examples
 
