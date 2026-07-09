@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.2.1 - 2026-07-09
+
+Quality hardening.
+
+- Added a unittest suite for the repository validator, exercised against synthetic fixtures:
+  missing files, invalid or unclosed frontmatter, version mismatches, invalid JSON,
+  non-English residue, and banned phrases.
+- Continuous integration now runs the test suite before repository validation.
+- The validator now lists its own script and test suite among the required files.
+- Enriched the README with the protocol table, a representative run report, design
+  principles, and an FAQ.
+- Documented the test command in the contributing guide.
+
 ## 0.2.0 - 2026-07-09
 
 Orchestration protocol refinement.

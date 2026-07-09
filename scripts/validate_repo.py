@@ -39,6 +39,8 @@ REQUIRED_FILES = [
     "docs/USAGE.md",
     "docs/TOOL_DISCOVERY.md",
     ".github/workflows/validate.yml",
+    "scripts/validate_repo.py",
+    "tests/test_validate_repo.py",
 ]
 
 # Agent Skills spec: lowercase alphanumerics and single hyphens, no leading/trailing hyphen.

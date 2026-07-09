@@ -34,7 +34,7 @@ name: terminator
 description: Turns a user-defined goal into a structured multi-tool workflow. [...] Use when a task spans multiple tools or steps and needs orchestration, planning, and verification.
 license: MIT
 metadata:
-  version: "0.2.0"
+  version: "0.2.1"
 ```
 
 The required `name` field is lowercase, uses only letters, numbers, and single hyphens, and

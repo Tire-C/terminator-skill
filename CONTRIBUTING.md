@@ -19,11 +19,13 @@ Keep Terminator universal and environment-adaptive. Avoid references to private 
 
 ## Before opening a pull request
 
-Run the repository validation from the repository root:
+Run the tests and the repository validation from the repository root:
 
 ```bash
+python -m unittest discover -s tests
 python scripts/validate_repo.py
 ```
 
-It checks required files, SKILL.md frontmatter, JSON validity, version consistency, and the
-English-only rule. The same validation runs in continuous integration.
+The validation checks required files, SKILL.md frontmatter, JSON validity, version
+consistency, and the English-only rule; the tests prove the validator itself catches
+violations. Both run in continuous integration.

@@ -188,6 +188,7 @@ terminator-skill/
 ├─ docs/                  # specification, usage guide, tool discovery guide, release notes
 ├─ examples/              # worked orchestration examples
 ├─ scripts/               # repository validation (validate_repo.py)
+├─ tests/                 # validator self-tests
 ├─ install.sh             # macOS/Linux installer
 ├─ install.ps1            # Windows installer
 └─ .github/workflows/     # continuous validation
@@ -202,11 +203,13 @@ defined by the [Agent Skills open standard](https://agentskills.io/specification
 The repository validates itself locally and in CI:
 
 ```bash
+python -m unittest discover -s tests
 python scripts/validate_repo.py
 ```
 
 Checks: required files, SKILL.md frontmatter rules, JSON validity, version consistency across
 `SKILL.md`, `skill.json`, and the changelog, and an English-only scan of public documentation.
+The test suite proves the validator catches every violation class it claims to catch.
 
 ## Documentation
 
