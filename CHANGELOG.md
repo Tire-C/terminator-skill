@@ -1,5 +1,21 @@
 # Changelog
 
+## 0.2.0 - 2026-07-09
+
+Orchestration protocol refinement.
+
+- Added proportionality and scope rules: the protocol scales to the size of the objective,
+  and discoveries outside the stated objective become recommendations instead of actions.
+- Added a plan-presentation rule: large, ambiguous, or high-impact objectives get the plan
+  before execution; small unambiguous objectives execute directly.
+- Added tool selection rules: confirmed availability, dedicated over generic tools, read-only
+  discovery, parallel independent steps, deterministic verification.
+- Strengthened verification: success is never reported without a concrete check, and
+  unverifiable results are recorded under LIMITS.
+- Defined the report STATUS vocabulary: Complete, Partial, Blocked, Ready.
+- Aligned the compact Tool Registry field names with the tool discovery guide.
+- Updated the specification to match the refined protocol.
+
 ## 0.1.3 - 2026-07-07
 
 Public release polish.

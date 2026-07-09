@@ -3,7 +3,7 @@ name: terminator
 description: Turns a user-defined goal into a structured multi-tool workflow. It scans context, discovers available tools (skills, MCP servers, CLI tools, scripts, project commands), builds an execution plan, coordinates execution, handles blockers, verifies results, and returns a concise operational report. Use when a task spans multiple tools or steps and needs orchestration, planning, and verification.
 license: MIT
 metadata:
-  version: "0.1.3"
+  version: "0.2.0"
 ---
 
 # Terminator Skill
@@ -77,6 +77,9 @@ For every objective, Terminator follows this protocol:
    - Create a plan before execution.
    - Choose which tools to use, in which order, for which phase, and with which fallback.
    - Keep the plan minimal, practical, and directly tied to the user's goal.
+   - Present the plan to the user before executing when the objective is large, ambiguous,
+     high-impact, or depends on choices only the user can make. Execute directly when the
+     objective is small and unambiguous.
 
 6. **Execution**
    - Coordinate the selected tools.
@@ -93,10 +96,30 @@ For every objective, Terminator follows this protocol:
 8. **Verification**
    - Verify the final result with concrete checks.
    - Use tests, build results, generated files, command output, document validation, structural checks, or manual verification prompts when automatic checks are unavailable.
+   - Never report success without at least one concrete check. When verification is not
+     possible, state that explicitly under LIMITS instead of implying success.
 
 9. **Final report**
    - Return a concise operational summary.
    - Focus on what changed, what was verified, what remains limited, and the next useful step.
+
+## Proportionality and scope
+
+- Scale the protocol to the objective. For small, low-risk objectives, compress context scan,
+  discovery, and planning into a single quick pass. Verification and the final report are never
+  skipped.
+- Stay within the stated objective. Report useful discoveries outside it as recommendations in
+  the final report instead of acting on them.
+- Do not build or show a Tool Registry when the objective needs only one or two obvious tools.
+
+## Tool selection rules
+
+- Never assume a tool exists. Confirm availability during discovery before planning around it.
+- Prefer a dedicated tool over a generic one when both can do the job.
+- Prefer read-only operations during discovery and diagnosis; mutate only during execution.
+- Run independent steps in parallel when the environment supports it; keep dependent steps
+  strictly sequential.
+- Prefer deterministic, repeatable checks (scripts, tests, validators) for verification.
 
 ## Invocation without objective
 
@@ -133,7 +156,7 @@ TOOL REGISTRY
   TYPE: <skill | MCP | CLI | plugin | script | command | internal tool | workflow | other>
   PURPOSE: <what it helps with>
   STATE: <available | configured | needs authentication | needs setup | unavailable | unknown>
-  USE CASE: <where it fits in the workflow>
+  BEST USE: <where it fits in the workflow>
   FALLBACK: <alternative if unusable>
 ```
 
@@ -153,6 +176,8 @@ VERIFICATION:
 LIMITS:
 NEXT STEP:
 ```
+
+`STATUS` is one of: `Complete`, `Partial`, `Blocked`, or `Ready` (readiness check only). A one-line reason may follow the value.
 
 Keep output concise and operational. Include logs only when they are necessary or requested.
 

@@ -34,7 +34,7 @@ name: terminator
 description: Turns a user-defined goal into a structured multi-tool workflow. [...] Use when a task spans multiple tools or steps and needs orchestration, planning, and verification.
 license: MIT
 metadata:
-  version: "0.1.3"
+  version: "0.2.0"
 ```
 
 The required `name` field is lowercase, uses only letters, numbers, and single hyphens, and
@@ -117,6 +117,14 @@ Terminator validates the result using concrete checks.
 
 Terminator returns a concise operational summary.
 
+## Proportionality and scope
+
+The protocol scales with the objective. Small, low-risk objectives compress context scan,
+discovery, and planning into a single quick pass; verification and the final report are never
+skipped. Large, ambiguous, or high-impact objectives receive the orchestration plan before
+execution. Discoveries outside the stated objective are reported as recommendations, not acted
+on.
+
 ## Sensitive operations
 
 Terminator uses confirmation gates for sensitive operations such as destructive changes, privileged actions, credential access, network-sensitive actions, permission changes, and mass modifications.
@@ -133,3 +141,5 @@ VERIFICATION:
 LIMITS:
 NEXT STEP:
 ```
+
+`STATUS` is one of `Complete`, `Partial`, `Blocked`, or `Ready` (readiness check only).
